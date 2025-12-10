@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO list app using JS</title>
+</head>
+<body>
+    <h1>TO-DO list app using JS</h1>
+    <h4>Add your to do list here:</h4>
+    <form id="myForm">
+    <input id="myInput"type="text" style="background-color: bisque; color:chocolate">
+    <button style="background-color:darkgray;">Add</button>
+    </form>
+    <h4>TO-DO list</h4>
+    <ul id="myItem"></ul>
+    <script>
+        var myForm=document.getElementById("myForm");
+        var myInput=document.getElementById("myInput");
+        var myItem=document.getElementById("myItem");
+        myForm.addEventListener("submit",
+            function(event){
+                event.preventDefault()
+                createTask(myInput.value)
+            }
+        )
+
+        function createTask(inputItem){
+            var items=`<li>${inputItems}
+                <button onclick="deleteTask(this)">Delete</button>
+            </li>`
+            myItem.insertAdjacentHTML("beforeend",items)
+            myinput.focus()
+            
+        }
+        function deleteTask(itemsToDelete){
+            itemsToDelete.parentElement.remove()
+        }
+    </script>
+</body>
+</html>
